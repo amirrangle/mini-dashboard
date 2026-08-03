@@ -1,0 +1,63 @@
+<div style="max-width: 800px; margin: 30px auto; font-family: Arial, sans-serif;">
+  <h2>Mini Dashboard de Requerimientos</h2>
+
+  <form [formGroup]="requirementForm" (ngSubmit)="onSubmit()" style="background: #f4f4f4; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+    <h3>Nuevo Requerimiento</h3>
+    <div style="margin-bottom: 10px;">
+      <label>Título:</label><br>
+      <input type="text" formControlName="title" style="width: 100%; padding: 8px; margin-top: 5px;">
+    </div>
+    <div style="margin-bottom: 10px;">
+      <label>Descripción:</label><br>
+      <textarea formControlName="description" style="width: 100%; padding: 8px; margin-top: 5px;"></textarea>
+    </div>
+    <div style="margin-bottom: 10px;">
+      <label>Estado inicial:</label><br>
+      <select formControlName="status" style="width: 100%; padding: 8px; margin-top: 5px;">
+        <option value="Pendiente">Pendiente</option>
+        <option value="En Proceso">En Proceso</option>
+        <option value="Completado">Completado</option>
+      </select>
+    </div>
+    <button type="submit" [disabled]="requirementForm.invalid" style="padding: 10px 15px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+      Guardar Requerimiento
+    </button>
+  </form>
+
+  <div style="margin-bottom: 20px;">
+    <strong>Filtrar por estado: </strong>
+    <button (click)="filterBy('Todos')" [style.background]="selectedFilter === 'Todos' ? '#007bff' : '#ddd'" style="padding: 5px 10px; margin-right: 5px; border: none; cursor: pointer;">Todos</button>
+    <button (click)="filterBy('Pendiente')" [style.background]="selectedFilter === 'Pendiente' ? '#007bff' : '#ddd'" style="padding: 5px 10px; margin-right: 5px; border: none; cursor: pointer;">Pendiente</button>
+    <button (click)="filterBy('En Proceso')" [style.background]="selectedFilter === 'En Proceso' ? '#007bff' : '#ddd'" style="padding: 5px 10px; margin-right: 5px; border: none; cursor: pointer;">En Proceso</button>
+    <button (click)="filterBy('Completado')" [style.background]="selectedFilter === 'Completado' ? '#007bff' : '#ddd'" style="padding: 5px 10px; border: none; cursor: pointer;">Completado</button>
+  </div>
+
+  <table border="1" style="width: 100%; border-collapse: collapse; text-align: left;">
+    <thead>
+      <tr style="background: #e9ecef;">
+        <th style="padding: 10px;">ID</th>
+        <th style="padding: 10px;">Título</th>
+        <th style="padding: 10px;">Descripción</th>
+        <th style="padding: 10px;">Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (req of requirements$ | async; track req.id) {
+        <tr>
+          <td style="padding: 10px;">{{ req.id }}</td>
+          <td style="padding: 10px;">{{ req.title }}</td>
+          <td style="padding: 10px;">{{ req.description }}</td>
+          <td style="padding: 10px;">
+            <select [value]="req.status" (change)="changeStatus(req.id, $event)" style="padding: 5px;">
+              <option value="Pendiente">Pendiente</option>
+              <option value="En Proceso">En Proceso</option>
+              <option value="Completado">Completado</option>
+            </select>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<router-outlet />
